@@ -27,6 +27,8 @@ def validate(text: str) -> None:
         raise ValueError(f"entry is {len(text)} characters, gate is 1-160")
     if not text.strip():
         raise ValueError("entry is only white space")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     text.encode("utf-8")  # raises if not encodable as UTF-8
 
 
